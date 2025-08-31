@@ -1,7 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs';
+import { supabase } from '@/lib/supabase/client';
 import { User } from '@supabase/supabase-js';
 import { LogOut, User as UserIcon, ShoppingCart, Settings } from 'lucide-react';
 import {
@@ -17,7 +17,6 @@ import { Button } from '../ui/button';
 
 export function UserDropdown({ user }: { user: User | null }) {
   const router = useRouter();
-  const supabase = createClientComponentClient();
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
